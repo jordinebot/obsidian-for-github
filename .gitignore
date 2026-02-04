@@ -28,3 +28,6 @@ web-ext-artifacts/
 
 # Agents
 .claude
+
+# Override global ignore
+!icons
