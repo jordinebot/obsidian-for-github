@@ -12,14 +12,12 @@ function parseWikilink(wikilinkText) {
   let alias = null;
   let heading = null;
 
-  // Check for alias format: [[target|alias]]
   if (wikilinkText.includes('|')) {
     const parts = wikilinkText.split('|');
     target = parts[0].trim();
     alias = parts[1].trim();
   }
 
-  // Check for heading format: [[target#heading]] or [[target#heading|alias]]
   if (target.includes('#')) {
     const parts = target.split('#');
     target = parts[0].trim();
@@ -44,8 +42,8 @@ function findWikilinks(text) {
   let match;
 
   while ((match = regex.exec(text)) !== null) {
-    const original = match[0]; // Full match including [[]]
-    const innerText = match[1]; // Text inside [[]]
+    const original = match[0];
+    const innerText = match[1];
     const parsed = parseWikilink(innerText);
 
     wikilinks.push({
@@ -71,7 +69,6 @@ function getDisplayText(wikilink) {
     return wikilink.alias;
   }
 
-  // If no alias, use target (optionally with heading)
   let displayText = wikilink.target;
   if (wikilink.heading) {
     displayText += '#' + wikilink.heading;
@@ -80,7 +77,6 @@ function getDisplayText(wikilink) {
   return displayText;
 }
 
-// Export for use in content script
 if (typeof window !== 'undefined') {
   window.WikilinkParser = {
     parseWikilink,

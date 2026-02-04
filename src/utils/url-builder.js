@@ -9,7 +9,6 @@
 function extractRepoInfo() {
   const url = window.location.pathname;
 
-  // GitHub URL pattern: /owner/repo[/blob|tree/branch/path...]
   const match = url.match(/^\/([^\/]+)\/([^\/]+)(?:\/(?:blob|tree)\/([^\/]+)(?:\/(.*))?)?/);
 
   if (!match) {
@@ -18,7 +17,7 @@ function extractRepoInfo() {
 
   const owner = match[1];
   const repo = match[2];
-  const branch = match[3] || 'main'; // Default to 'main' if not specified
+  const branch = match[3] || 'main';
   const currentPath = match[4] || '';
 
   return {
@@ -37,7 +36,6 @@ function extractRepoInfo() {
 function targetToFilePath(target) {
   let filePath = target;
 
-  // Add .md extension if not present
   if (!filePath.endsWith('.md')) {
     filePath += '.md';
   }
@@ -71,18 +69,11 @@ function buildGitHubUrl(wikilink, repoInfo, vaultPath = '') {
 
   const { owner, repo, branch, currentPath } = repoInfo;
 
-  // Convert target to file path
   let filePath = targetToFilePath(wikilink.target);
 
-  // Handle relative paths
-  // If the target contains a slash, it's a path relative to vault root
-  // Otherwise, we might need to resolve it relative to current file
   if (!wikilink.target.includes('/') && currentPath) {
-    // Check if current path is in a subdirectory
     const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/'));
     if (currentDir && vaultPath) {
-      // For now, assume all links are relative to vault root
-      // More sophisticated resolution could search for the file
       filePath = vaultPath + filePath;
     } else if (vaultPath) {
       filePath = vaultPath + filePath;
@@ -91,10 +82,8 @@ function buildGitHubUrl(wikilink, repoInfo, vaultPath = '') {
     filePath = vaultPath + filePath;
   }
 
-  // Build the base URL
   let url = `https://github.com/${owner}/${repo}/blob/${branch}/${filePath}`;
 
-  // Add heading anchor if present
   if (wikilink.heading) {
     const slug = headingToSlug(wikilink.heading);
     url += '#' + slug;
@@ -114,12 +103,10 @@ function getVaultPath(obsidianPath) {
     return '';
   }
 
-  // Remove .obsidian from the path to get the vault root
   const vaultPath = obsidianPath.replace(/\.obsidian\/?$/, '');
   return vaultPath;
 }
 
-// Export for use in content script
 if (typeof window !== 'undefined') {
   window.UrlBuilder = {
     extractRepoInfo,

@@ -2,7 +2,6 @@
  * Detects if a GitHub repository contains an Obsidian vault
  */
 
-// Cache for vault detection results (per repo)
 const vaultCache = new Map();
 
 /**
@@ -27,15 +26,12 @@ async function detectVault() {
     return { hasVault: false, obsidianPath: null };
   }
 
-  // Check cache first
   if (vaultCache.has(cacheKey)) {
     return vaultCache.get(cacheKey);
   }
 
-  // Try to detect .obsidian folder in the DOM
   const result = await detectVaultInDom();
 
-  // Cache the result
   vaultCache.set(cacheKey, result);
 
   return result;
@@ -46,10 +42,8 @@ async function detectVault() {
  * @returns {Promise<Object>} - { hasVault: boolean, obsidianPath: string }
  */
 async function detectVaultInDom() {
-  // Method 1: Check file tree on the left sidebar
   const fileLinks = document.querySelectorAll('a[href*=".obsidian"]');
   if (fileLinks.length > 0) {
-    // Extract the path to .obsidian from the first link
     const href = fileLinks[0].getAttribute('href');
     const match = href.match(/\/blob\/[^\/]+\/(.+\.obsidian)/);
     if (match) {
@@ -58,12 +52,10 @@ async function detectVaultInDom() {
     return { hasVault: true, obsidianPath: '.obsidian' };
   }
 
-  // Method 2: Check the file list in the main content area
   const fileRows = document.querySelectorAll('[role="row"]');
   for (const row of fileRows) {
     const text = row.textContent;
     if (text && text.includes('.obsidian')) {
-      // Found .obsidian folder
       const link = row.querySelector('a[href*=".obsidian"]');
       if (link) {
         const href = link.getAttribute('href');
@@ -76,8 +68,6 @@ async function detectVaultInDom() {
     }
   }
 
-  // Method 3: Try to find any directory links and check if .obsidian exists
-  // This is a fallback method - we'll try to fetch the .obsidian path
   const repoInfo = window.UrlBuilder?.extractRepoInfo();
   if (repoInfo) {
     const result = await checkObsidianPathExists(repoInfo);
@@ -97,7 +87,6 @@ async function detectVaultInDom() {
 async function checkObsidianPathExists(repoInfo) {
   const { owner, repo, branch } = repoInfo;
 
-  // Try common locations for .obsidian folder
   const pathsToTry = [
     '.obsidian',
     'docs/.obsidian',
@@ -114,7 +103,6 @@ async function checkObsidianPathExists(repoInfo) {
         return { hasVault: true, obsidianPath: path };
       }
     } catch (err) {
-      // Fetch might fail due to CORS or other reasons, continue trying
       continue;
     }
   }
@@ -129,7 +117,6 @@ function clearCache() {
   vaultCache.clear();
 }
 
-// Export for use in content script
 if (typeof window !== 'undefined') {
   window.VaultDetector = {
     detectVault,
