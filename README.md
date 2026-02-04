@@ -1,4 +1,4 @@
-# Obsidian Links for GitHub
+# Obsidian for GitHub
 
 A browser extension that converts Obsidian wikilinks into clickable links when viewing GitHub repositories containing Obsidian vaults.
 

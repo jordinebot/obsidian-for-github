@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-links-for-github",
+  "name": "obsidian-for-github",
   "version": "1.0.0",
   "description": "Browser extension that converts Obsidian wikilinks to clickable links in GitHub repositories",
   "scripts": {
@@ -16,6 +16,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/obsidian-links-for-github.git"
+    "url": "git@github.com:jordinebot/obsidian-for-github.git"
   }
 }

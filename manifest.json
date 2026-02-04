@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Obsidian Links for GitHub",
+  "name": "Obsidian for GitHub",
   "version": "1.0.0",
   "description": "Converts Obsidian wikilinks to clickable links in GitHub repositories",
   "browser_specific_settings": {
