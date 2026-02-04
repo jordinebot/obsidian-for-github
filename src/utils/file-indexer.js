@@ -45,9 +45,26 @@ async function findMarkdownFiles(repoInfo) {
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
 
   try {
-    const response = await fetch(apiUrl);
+    const headers = {
+      'Accept': 'application/vnd.github.v3+json'
+    };
+
+    const storage = typeof browser !== 'undefined' ? browser.storage : chrome.storage;
+    const settings = await storage.sync.get(['githubToken']);
+    if (settings.githubToken) {
+      headers['Authorization'] = `Bearer ${settings.githubToken}`;
+    }
+
+    const response = await fetch(apiUrl, { headers });
+
     if (!response.ok) {
-      console.warn('[Obsidian Links] GitHub API request failed:', response.status);
+      if (response.status === 401) {
+        console.warn('[Obsidian Links] GitHub API authentication failed. Check your token in settings.');
+      } else if (response.status === 404) {
+        console.warn('[Obsidian Links] Repository not found or no access. For private repos, add a token in settings.');
+      } else {
+        console.warn('[Obsidian Links] GitHub API request failed:', response.status);
+      }
       return [];
     }
 

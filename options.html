@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Obsidian Links for GitHub - Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .section {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: monospace;
+      box-sizing: border-box;
+    }
+    button {
+      background: #7c3aed;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #6d28d9;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 15px;
+      display: none;
+    }
+    .status.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .info strong {
+      color: #1e40af;
+    }
+    .steps {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    .steps li {
+      margin-bottom: 8px;
+    }
+    a {
+      color: #7c3aed;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Obsidian Links for GitHub</h1>
+  <p class="subtitle">Configure your extension settings</p>
+
+  <div class="info">
+    <strong>Private Repository Access</strong>
+    <p>To use this extension with private GitHub repositories, you need to provide a Personal Access Token with read permissions.</p>
+
+    <p><strong>How to create a token:</strong></p>
+    <ol class="steps">
+      <li>Go to <a href="https://github.com/settings/tokens/new" target="_blank">GitHub Token Settings</a></li>
+      <li>Click "Generate new token" → "Generate new token (classic)"</li>
+      <li>Give it a descriptive name like "Obsidian Links Extension"</li>
+      <li>Set an expiration (or choose "No expiration" if preferred)</li>
+      <li>Select the <code>repo</code> scope (or just <code>public_repo</code> for public repos only)</li>
+      <li>Click "Generate token" at the bottom</li>
+      <li>Copy the token and paste it below</li>
+    </ol>
+
+    <p><strong>Note:</strong> The extension works without a token for public repositories. You only need this for private repos.</p>
+  </div>
+
+  <div class="section">
+    <label for="github-token">GitHub Personal Access Token (optional)</label>
+    <input
+      type="text"
+      id="github-token"
+      placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      autocomplete="off"
+      spellcheck="false">
+
+    <button id="save-button">Save Settings</button>
+    <button id="clear-button" style="background: #dc2626;">Clear Token</button>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -3,8 +3,14 @@
   "name": "Obsidian Links for GitHub",
   "version": "1.0.0",
   "description": "Converts Obsidian wikilinks to clickable links in GitHub repositories",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "obsidian-links@github.extension"
+    }
+  },
   "permissions": ["storage"],
-  "host_permissions": ["https://github.com/*"],
+  "host_permissions": ["https://github.com/*", "https://api.github.com/*"],
+  "options_page": "options.html",
   "content_scripts": [{
     "matches": ["https://github.com/*/*"],
     "js": [
