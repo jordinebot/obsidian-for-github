@@ -36,7 +36,7 @@ async function buildFileIndex(repoInfo, vaultPath) {
 }
 
 /**
- * Finds all markdown files using GitHub's API
+ * Finds all files using GitHub's API (not just markdown)
  * @param {Object} repoInfo - Repository info
  * @returns {Promise<Array>} - Array of file paths
  */
@@ -73,7 +73,7 @@ async function findMarkdownFiles(repoInfo) {
 
     if (data.tree) {
       data.tree.forEach(item => {
-        if (item.type === 'blob' && item.path.endsWith('.md')) {
+        if (item.type === 'blob') {
           files.push(item.path);
         }
       });
@@ -90,12 +90,22 @@ async function findMarkdownFiles(repoInfo) {
 /**
  * Extracts the filename without extension from a file path
  * @param {string} filePath - The file path
- * @returns {string} - The filename without .md extension
+ * @returns {string} - The filename without extension
  */
 function extractFileName(filePath) {
   const parts = filePath.split('/');
   const fileName = parts[parts.length - 1];
-  return fileName.replace(/\.md$/, '');
+  return fileName.replace(/\.\w+$/, '');
+}
+
+/**
+ * Adds appropriate extension to a target if it doesn't have one
+ * @param {string} target - The target filename
+ * @returns {string} - The target with appropriate extension
+ */
+function addExtensionIfNeeded(target) {
+  const hasExtension = /\.\w+$/.test(target);
+  return hasExtension ? target : target + '.md';
 }
 
 /**
@@ -107,13 +117,14 @@ function extractFileName(filePath) {
  */
 function resolveFilePath(target, fileIndex, vaultPath) {
   if (target.includes('/')) {
-    return target;
+    return addExtensionIfNeeded(target);
   }
 
-  const possiblePaths = fileIndex.get(target);
+  const targetWithoutExt = target.replace(/\.\w+$/, '');
+  const possiblePaths = fileIndex.get(targetWithoutExt);
 
   if (!possiblePaths || possiblePaths.length === 0) {
-    return vaultPath + target + '.md';
+    return vaultPath + addExtensionIfNeeded(target);
   }
 
   if (possiblePaths.length === 1) {

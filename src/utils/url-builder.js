@@ -31,12 +31,14 @@ function extractRepoInfo() {
 /**
  * Converts a wikilink target to a file path
  * @param {string} target - The wikilink target (e.g., "Note" or "Folder/Note")
- * @returns {string} - The file path with .md extension
+ * @returns {string} - The file path with appropriate extension
  */
 function targetToFilePath(target) {
   let filePath = target;
 
-  if (!filePath.endsWith('.md')) {
+  const hasExtension = /\.\w+$/.test(filePath);
+
+  if (!hasExtension) {
     filePath += '.md';
   }
 
