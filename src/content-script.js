@@ -8,6 +8,7 @@
 
   let vaultInfo = null;
   let repoInfo = null;
+  let fileIndex = null;
   let isProcessing = false;
   let processTimeout = null;
 
@@ -33,6 +34,10 @@
     }
 
     console.info('[Obsidian Links] Obsidian vault detected at:', vaultInfo.obsidianPath);
+
+    const vaultPath = UrlBuilder.getVaultPath(vaultInfo.obsidianPath);
+    fileIndex = await FileIndexer.buildFileIndex(repoInfo, vaultPath);
+    console.info('[Obsidian Links] Built file index with', fileIndex.size, 'unique filenames');
 
     processPage();
 
@@ -173,7 +178,7 @@
     const link = document.createElement('a');
 
     const vaultPath = UrlBuilder.getVaultPath(vaultInfo.obsidianPath);
-    const url = UrlBuilder.buildGitHubUrl(wikilink, repoInfo, vaultPath);
+    const url = UrlBuilder.buildGitHubUrl(wikilink, repoInfo, vaultPath, fileIndex);
 
     if (url) {
       link.href = url;

@@ -60,26 +60,25 @@ function headingToSlug(heading) {
  * @param {Object} wikilink - Parsed wikilink object { target, heading }
  * @param {Object} repoInfo - Repository info from extractRepoInfo()
  * @param {string} vaultPath - Path to the vault root (relative to repo root, e.g., "" or "vault/")
+ * @param {Map} fileIndex - Optional file index for resolving file paths
  * @returns {string|null} - The GitHub URL or null if repo info is missing
  */
-function buildGitHubUrl(wikilink, repoInfo, vaultPath = '') {
+function buildGitHubUrl(wikilink, repoInfo, vaultPath = '', fileIndex = null) {
   if (!repoInfo) {
     return null;
   }
 
-  const { owner, repo, branch, currentPath } = repoInfo;
+  const { owner, repo, branch } = repoInfo;
 
-  let filePath = targetToFilePath(wikilink.target);
+  let filePath;
 
-  if (!wikilink.target.includes('/') && currentPath) {
-    const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/'));
-    if (currentDir && vaultPath) {
-      filePath = vaultPath + filePath;
-    } else if (vaultPath) {
+  if (fileIndex && window.FileIndexer) {
+    filePath = window.FileIndexer.resolveFilePath(wikilink.target, fileIndex, vaultPath);
+  } else {
+    filePath = targetToFilePath(wikilink.target);
+    if (vaultPath && !filePath.startsWith(vaultPath)) {
       filePath = vaultPath + filePath;
     }
-  } else if (vaultPath) {
-    filePath = vaultPath + filePath;
   }
 
   let url = `https://github.com/${owner}/${repo}/blob/${branch}/${filePath}`;

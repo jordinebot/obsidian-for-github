@@ -9,6 +9,7 @@
     "matches": ["https://github.com/*/*"],
     "js": [
       "src/utils/wikilink-parser.js",
+      "src/utils/file-indexer.js",
       "src/utils/url-builder.js",
       "src/utils/vault-detector.js",
       "src/content-script.js"
