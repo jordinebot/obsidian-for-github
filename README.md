@@ -23,7 +23,7 @@ A browser extension that converts Obsidian wikilinks into clickable links when v
 2. Open Chrome/Edge and navigate to `chrome://extensions` (or `edge://extensions`)
 3. Enable "Developer mode" using the toggle in the top right
 4. Click "Load unpacked"
-5. Select the `obsidian-links-for-github` folder
+5. Select the `obsidian-for-github` folder
 6. The extension is now installed!
 
 ### Firefox
@@ -31,7 +31,7 @@ A browser extension that converts Obsidian wikilinks into clickable links when v
 1. Download or clone this repository
 2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`
 3. Click "Load Temporary Add-on"
-4. Navigate to the `obsidian-links-for-github` folder and select the `manifest.json` file
+4. Navigate to the `obsidian-for-github` folder and select the `manifest.json` file
 5. The extension is now installed!
 
 **Note**: In Firefox, temporary add-ons are removed when you close the browser. For permanent installation, you would need to sign the extension through Mozilla.
@@ -73,7 +73,7 @@ The extension will convert these into clickable links that navigate to:
 ### Project Structure
 
 ```
-obsidian-links-for-github/
+obsidian-for-github/
 ├── manifest.json                 # Extension manifest
 ├── src/
 │   ├── content-script.js        # Main content script
@@ -121,7 +121,6 @@ To test the extension:
 
 ## Known Limitations
 
-- Only works on public GitHub repositories (or ones you have access to)
 - Requires the `.obsidian` folder to be committed to the repository
 - Link resolution assumes all links are relative to the vault root
 - Heading slugs follow GitHub's heading anchor format
